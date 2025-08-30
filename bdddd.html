@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday</title>
+<meta name="theme-color" content="#ffd6e0">
+<style>
+  :root{
+    --bg:#fff7fb;
+    --card:#fff;
+    --accent:#ff9fb1;
+    --muted:#7b6b75;
+    --glass: rgba(255,255,255,0.6);
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background: linear-gradient(180deg,var(--bg), #fff2f6 60%);
+    color:#3b2a2f;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{
+    max-width:980px;
+    margin:32px auto;
+    padding:20px;
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:18px;
+  }
+  .brand{
+    display:flex;
+    gap:12px;
+    align-items:center;
+  }
+  .logo{
+    width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#ffd6e0,#ffb7d0);
+    display:flex;align-items:center;justify-content:center;font-weight:700;color:#6b2230;
+    box-shadow:0 6px 18px rgba(107,34,48,0.12);
+    font-size:20px;
+  }
+  h1{margin:0;font-size:18px}
+  p.lead{margin:0;color:var(--muted);font-size:13px}
+
+  main {
+    display:grid;
+    grid-template-columns: 1fr 380px;
+    gap:22px;
+    align-items:start;
+  }
+
+  @media (max-width:880px){
+    main {grid-template-columns:1fr; padding:8px;}
+    .hero {order:0}
+  }
+
+  /* HERO card */
+  .card{
+    background:var(--card);
+    border-radius:14px;
+    padding:18px;
+    box-shadow:0 8px 30px rgba(80,30,45,0.06);
+    border: 1px solid rgba(107,34,48,0.04);
+  }
+
+  .hero{
+    display:flex;gap:18px;align-items:center;
+  }
+  #hero .cake{
+    width:220px;height:220px;border-radius:14px;
+    background: url('cake.jpg') center/cover no-repeat;
+    flex:0 0 220px;
+    box-shadow: 0 18px 40px rgba(107,34,48,0.08);
+  }
+  .hero .info{flex:1}
+  .hero h2{margin:6px 0 4px;font-size:22px}
+  .hero h3{margin:0;font-size:15px;color:var(--muted);font-weight:600}
+  .message{
+    margin-top:12px;font-size:15px;line-height:1.45;color:#422a2f;
+  }
+
+  .actions{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn{
+    padding:10px 14px;border-radius:999px;border:0;cursor:pointer;font-weight:600;
+    box-shadow:0 6px 12px rgba(107,34,48,0.06);
+  }
+  .btn-primary{background:linear-gradient(90deg,var(--accent),#ff7ea0);color:white}
+  .btn-ghost{background:transparent;border:1px solid rgba(107,34,48,0.06);color:var(--muted)}
+
+  /* SIDEBAR */
+  aside .card{position:sticky;top:20px}
+  .countdown{display:flex;gap:8px;align-items:center;justify-content:space-between}
+  .countdown .time{display:flex;gap:10px}
+  .time .unit{min-width:68px;background:var(--glass);padding:10px;border-radius:10px;text-align:center}
+  .unit .num{font-size:18px;font-weight:800;color:#341922}
+  .unit .label{font-size:11px;color:var(--muted);margin-top:4px}
+
+  .guestbook{margin-top:12px}
+  .guestbook-list{max-height:160px;overflow:auto;padding:6px;border-radius:8px;border:1px dashed rgba(107,34,48,0.05)}
+  .gb-item{padding:8px;border-bottom:1px solid rgba(107,34,48,0.03)}
+  .gb-item:last-child{border-bottom:0}
+  form.gb-form{display:flex;gap:8px;margin-top:8px}
+  .gb-form input{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(107,34,48,0.06)}
+  .gb-form button{padding:10px 12px;border-radius:10px;border:0;background:var(--accent);color:#fff}
+
+  footer{margin-top:18px;text-align:center;color:var(--muted);font-size:13px}
+  small.fine{display:block;margin-top:8px;color:#a07c86}
+
+  /* small celebration confetti effect */
+  .confetti{
+    pointer-events:none;position:fixed;left:0;right:0;top:0;bottom:0;z-index:20;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">HB</div>
+      <div>
+        <h1 id="siteTitle">Happy Birthday!</h1>
+        <p class="lead" id="subtitle">A tiny celebration made with ❤️</p>
+      </div>
+    </div>
+    <div style="text-align:right">
+      <small style="color:var(--muted)">Made by <strong>Akshat</strong></small><br>
+      <small class="fine">Tip: press "Play" to add music</small>
+    </div>
+  </header>
+
+  <main>
+    <!-- left: hero -->
+    <section class="card hero" id="hero">
+      <div class="cake" role="img" aria-label="Birthday cake — replace cake.jpg"></div>
+      <div class="info">
+        <h2 id="heroTitle">Happy Birthday, <span id="herName">Her</span> 🎂</h2>
+        <h3 id="subline">Today is all about you</h3>
+
+        <div class="message" id="personalMessage">
+          You are the spark that makes ordinary days feel magical. I can't wait to celebrate you — today and always.
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="blowCandlesBtn">Blow the candles 🕯️</button>
+          <a class="btn btn-ghost" id="rsvpBtn" href="mailto:her@example.com?subject=RSVP%20for%20your%20birthday">RSVP / Send wishes</a>
+          <button class="btn btn-ghost" id="toggleMusic">Play music ▶</button>
+        </div>
+
+        <div style="margin-top:12px;">
+          <audio id="bgMusic" src="birthday_song.mp3" loop preload="none"></audio>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- right: sidebar -->
+    <aside>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <strong>Countdown</strong>
+          <small style="color:var(--muted);font-size:12px" id="birthdayDateLabel">Date</small>
+        </div>
+
+        <div class="countdown">
+          <div class="time" id="timeUnits">
+            <div class="unit"><div class="num" id="days">0</div><div class="label">Days</div></div>
+            <div class="unit"><div class="num" id="hours">0</div><div class="label">Hours</div></div>
+            <div class="unit"><div class="num" id="minutes">0</div><div class="label">Minutes</div></div>
+            <div class="unit"><div class="num" id="seconds">0</div><div class="label">Seconds</div></div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;">
+          <strong>Guestbook</strong>
+          <div class="guestbook">
+            <div class="guestbook-list" id="gbList">
+              <!-- messages -->
+            </div>
+            <form class="gb-form" id="gbForm">
+              <input id="gbInput" placeholder="Write a short wish..." maxlength="120" />
+              <button type="submit">♥</button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="height:12px"></div>
+
+      <div class="card" style="text-align:center">
+        <small style="color:var(--muted)">Want to customize more?</small>
+        <div style="margin-top:10px">
+          <button class="btn btn-ghost" id="downloadBtn">Download as PNG 🎁</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <small>Share this page link with friends to let them drop wishes.</small>
+  </footer>
+</div>
+
+<!-- confetti canvas -->
+<canvas class="confetti" id="confettiCanvas"></canvas>
+
+<script>
+/* -----------------------
+  PERSONALIZE THESE VALUES
+   - SITE_TITLE: shown in the header/title
+   - HER_NAME: the birthday person's name
+   - BIRTHDAY_ISO: the ISO date/time of the birthday (use local time; example: "2026-03-05T20:00:00+05:30")
+   - MAILTO: RSVP email (optional)
+------------------------*/
+const SITE_TITLE = "Birthday for Her";
+const HER_NAME = "Anvayee";          // <-- change her name here
+const BIRTHDAY_ISO = "2026-03-05T20:00:00+05:30"; // <-- set to her birthday/time
+const MAILTO = "her@example.com";
+
+/* Apply text */
+document.getElementById('siteTitle').textContent = SITE_TITLE;
+document.getElementById('herName').textContent = HER_NAME;
+document.getElementById('rsvpBtn').href = `mailto:${encodeURIComponent(MAILTO)}?subject=${encodeURIComponent('Happy Birthday ' + HER_NAME + '!')}`;
+document.getElementById('birthdayDateLabel').textContent = (new Date(BIRTHDAY_ISO)).toLocaleString('en-IN', {dateStyle:'medium', timeStyle:'short'});
+
+/* Countdown */
+function updateCountdown(){
+  const now = new Date();
+  const target = new Date(BIRTHDAY_ISO);
+  let diff = target - now;
+  if (diff < 0) {
+    // If date passed, show celebratory message
+    document.getElementById('days').textContent = "0";
+    document.getElementById('hours').textContent = "0";
+    document.getElementById('minutes').textContent = "0";
+    document.getElementById('seconds').textContent = "0";
+    return;
+  }
+  const s = Math.floor(diff/1000);
+  const days = Math.floor(s/86400);
+  const hours = Math.floor((s%86400)/3600);
+  const minutes = Math.floor((s%3600)/60);
+  const seconds = s%60;
+  document.getElementById('days').textContent = days;
+  document.getElementById('hours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('minutes').textContent = String(minutes).padStart(2,'0');
+  document.getElementById('seconds').textContent = String(seconds).padStart(2,'0');
+}
+setInterval(updateCountdown, 1000);
+updateCountdown();
+
+/* Guestbook (keeps in localStorage) */
+const gbForm = document.getElementById('gbForm');
+const gbInput = document.getElementById('gbInput');
+const gbList = document.getElementById('gbList');
+const GB_KEY = 'birthday_guestbook_'+HER_NAME;
+
+function renderGuestbook(){
+  const items = JSON.parse(localStorage.getItem(GB_KEY) || '[]');
+  gbList.innerHTML = items.slice().reverse().map(it => `
+    <div class="gb-item"><strong>${escapeHtml(it.name)}</strong> · <small style="color:var(--muted)">${new Date(it.time).toLocaleString()}</small><div>${escapeHtml(it.text)}</div></div>
+  `).join('');
+}
+gbForm.addEventListener('submit', e=>{
+  e.preventDefault();
+  const text = gbInput.value.trim();
+  if(!text) return;
+  const items = JSON.parse(localStorage.getItem(GB_KEY) || '[]');
+  items.push({name:'A friend', text, time: new Date().toISOString()});
+  localStorage.setItem(GB_KEY, JSON.stringify(items));
+  gbInput.value='';
+  renderGuestbook();
+});
+renderGuestbook();
+
+/* Play / Toggle music */
+const music = document.getElementById('bgMusic');
+const toggleMusic = document.getElementById('toggleMusic');
+toggleMusic.addEventListener('click', ()=>{
+  if(music.paused){
+    music.play().catch(()=>alert('Playback requires a user gesture (tap). Try again.'));
+    toggleMusic.textContent = 'Pause ⏸';
+  } else {
+    music.pause();
+    toggleMusic.textContent = 'Play music ▶';
+  }
+});
+
+/* Blow candles — show confetti + message */
+document.getElementById('blowCandlesBtn').addEventListener('click', ()=>{
+  launchConfetti();
+  // small romantic message example (change as you like)
+  const msgEl = document.getElementById('personalMessage');
+  msgEl.textContent = `Happy birthday, ${HER_NAME}. Today is yours—every smile you give brightens my world.`;
+  // optionally play a short sound if provided
+  try{ new Audio().play(); }catch(e){}
+});
+
+/* Simple confetti using canvas (lightweight) */
+function launchConfetti(){
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  function resize(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+  resize();
+  window.addEventListener('resize', resize);
+  const pieces = [];
+  const colors = ['#ffb7d0','#ffd6e0','#fff3b0','#bfe6d6','#c5d4ff','#ffdfc7'];
+  for(let i=0;i<120;i++){
+    pieces.push({
+      x: Math.random()*canvas.width,
+      y: Math.random()*-canvas.height,
+      vx: (Math.random()-0.5)*2,
+      vy: 1+Math.random()*3,
+      size: 6+Math.random()*10,
+      color: colors[Math.floor(Math.random()*colors.length)],
+      rot: Math.random()*Math.PI*2,
+      rvel: (Math.random()-0.5)*0.2
+    });
+  }
+  let t=0;
+  function frame(){
+    t++;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    for(const p of pieces){
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.rvel;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);
+      ctx.restore();
+      if(p.y>canvas.height+50) p.y = -20;
+    }
+    if(t<260) requestAnimationFrame(frame);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+  frame();
+}
+
+/* small utility to escape text for guestbook */
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g, (m)=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[m]);
+}
+
+/* Download visible card as PNG (uses html2canvas approach replaced with canvas fallback)
+   For simplicity we capture only the hero card area. */
+document.getElementById('downloadBtn').addEventListener('click', async ()=>{
+  try{
+    const hero = document.querySelector('.card.hero');
+    const rect = hero.getBoundingClientRect();
+    // draw simplified snapshot
+    const out = document.createElement('canvas');
+    out.width = rect.width*2; out.height = rect.height*2;
+    const outCtx = out.getContext('2d');
+    outCtx.fillStyle = '#fff';
+    outCtx.fillRect(0,0,out.width,out.height);
+    // draw cake image if available
+    const cakeEl = document.querySelector('.cake');
+    const style = getComputedStyle(cakeEl);
+    const bg = style.backgroundImage.replace(/^url\(["']?/, '').replace(/["']?\)$/, '');
+    if(bg && bg !== 'none'){
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.src = bg;
+      img.onload = ()=>{
+        outCtx.drawImage(img, 20, 20, 300, 300);
+        downloadCanvas();
+      }
+      img.onerror = downloadCanvas;
+    } else downloadCanvas();
+
+    function downloadCanvas(){
+      // basic text drawing
+      outCtx.fillStyle = '#341922'; outCtx.font = 'bold 40px sans-serif';
+      outCtx.fillText('Happy Birthday', 340, 80);
+      outCtx.font = '30px sans-serif';
+      outCtx.fillText(HER_NAME, 340, 120);
+      const a = document.createElement('a');
+      a.href = out.toDataURL('image/png');
+      a.download = `HappyBirthday-${HER_NAME}.png`;
+      a.click();
+    }
+  } catch(e){
+    alert('Download not supported in this browser.');
+  }
+});
+
+/* small accessibility: if user hasn't set name or date, highlight */
+if(!HER_NAME){ document.getElementById('heroTitle').style.opacity=0.6; }
+if(!BIRTHDAY_ISO){ document.getElementById('birthdayDateLabel').textContent = 'Set a date in the code'; }
+</script>
+</body>
+</html>
